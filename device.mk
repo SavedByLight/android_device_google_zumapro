@@ -1238,3 +1238,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # since it can't be overridden from /vendor.
 PRODUCT_PRODUCT_PROPERTIES += \
 	dumpstate.strict_run=false
+
+# Charging string V2 (b/328546483)
+PRODUCT_PRODUCT_PROPERTIES += \
+    charging_string.apply_v2=true
