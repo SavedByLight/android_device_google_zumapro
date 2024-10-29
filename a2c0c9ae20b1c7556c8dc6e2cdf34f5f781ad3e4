@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51f4924_9e8d5362",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1942180
+      },
+      "writtenOn": "2024-10-29T18:32:27Z",
+      "side": 1,
+      "message": "Stock is copying these to /product but shouldn\u0027t these be on /vendor? Device still supports eSIM on a GSI",
+      "revId": "a2c0c9ae20b1c7556c8dc6e2cdf34f5f781ad3e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
