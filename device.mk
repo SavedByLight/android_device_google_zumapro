@@ -417,6 +417,10 @@ DEVICE_MATRIX_FILE := \
 
 DEVICE_PACKAGE_OVERLAYS += device/google/zumapro/overlay
 
+ifneq (,$(filter aosp_%,$(TARGET_PRODUCT)))
+DEVICE_PACKAGE_OVERLAYS += device/google/zumapro/overlay-aosp
+endif
+
 PRODUCT_SHIPPING_API_LEVEL := 34
 
 # RKP VINTF
