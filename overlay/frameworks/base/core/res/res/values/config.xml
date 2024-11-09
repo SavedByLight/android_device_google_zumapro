@@ -325,7 +325,7 @@
     <string name="config_pointing_ui_package">com.google.android.apps.scone</string>
 
     <!-- Telephony pointing UI class name to be launched. -->
-    <string name="config_pointing_ui_class">com.google.android.apps.scone.satellite.pointingui.ui.PointingUiActivity</string>
+    <string name="config_pointing_ui_class">com.google.android.apps.scone.satellite.watchui.MainActivity</string>
 
     <!-- Boolean indicating if restoring network selection should be skipped -->
     <!-- The restoring is handled by modem if it is true -->
