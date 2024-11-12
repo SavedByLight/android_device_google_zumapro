@@ -52,6 +52,24 @@
       "parentUuid": "a478b8ea_0515b0a9",
       "revId": "8eaff9a069d98ac66d6e00d9126662254935b979",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ff0bca_2d9159dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1897307
+      },
+      "writtenOn": "2024-11-12T12:32:49Z",
+      "side": 1,
+      "message": "Secretkeeper is only used in protected VM, so enabling, so it would be good to enable Secretkeeper conditional on protected VM only. FWICT, pkvm related items such as `PRODUCT_BUILD_PVMFW_IMAGE` is enabled in this file only. So lets keep it around?",
+      "parentUuid": "02363f07_a2bff47a",
+      "revId": "8eaff9a069d98ac66d6e00d9126662254935b979",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
