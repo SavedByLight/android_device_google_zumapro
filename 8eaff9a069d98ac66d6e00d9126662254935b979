@@ -16,6 +16,24 @@
       "message": "Should this not be done on all devices, ideally in a topic to reduce permutations of builds and available features (noting that I think this enablement is flag controlled anyway).",
       "revId": "8eaff9a069d98ac66d6e00d9126662254935b979",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a478b8ea_0515b0a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1897307
+      },
+      "writtenOn": "2024-11-12T11:59:29Z",
+      "side": 1,
+      "message": "Zuma already has it by now - So this is the last patch for current devices afaik. (avoiding commenting on internal devices on aosp).\n\nAre you recommending, we put it in common mk file - device/google/gs-common/device.mk?",
+      "parentUuid": "f9a38fd0_bccbfd57",
+      "revId": "8eaff9a069d98ac66d6e00d9126662254935b979",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
