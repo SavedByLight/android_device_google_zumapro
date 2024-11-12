@@ -34,6 +34,24 @@
       "parentUuid": "f9a38fd0_bccbfd57",
       "revId": "8eaff9a069d98ac66d6e00d9126662254935b979",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02363f07_a2bff47a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952791
+      },
+      "writtenOn": "2024-11-12T12:05:53Z",
+      "side": 1,
+      "message": "What about gs101/P21 which support nVHE mode VMs, not pVMs, so should it have secretkeeper enabled too?\nIf this is a common feature, it may make more sense to put it in gs-common so future devices pick it up automatically.",
+      "parentUuid": "a478b8ea_0515b0a9",
+      "revId": "8eaff9a069d98ac66d6e00d9126662254935b979",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
