@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a38fd0_bccbfd57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952791
+      },
+      "writtenOn": "2024-11-12T11:54:04Z",
+      "side": 1,
+      "message": "Should this not be done on all devices, ideally in a topic to reduce permutations of builds and available features (noting that I think this enablement is flag controlled anyway).",
+      "revId": "8eaff9a069d98ac66d6e00d9126662254935b979",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
