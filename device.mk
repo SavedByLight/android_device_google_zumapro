@@ -74,7 +74,7 @@ PRODUCT_SOONG_NAMESPACES += \
 	hardware/google/gchips \
 	hardware/google/gchips/gralloc4 \
 	hardware/google/graphics/common \
-	hardware/google/graphics/zuma \
+	hardware/google/graphics/zumapro \
 	hardware/google/interfaces \
 	hardware/google/pixel \
 	device/google/zumapro \
