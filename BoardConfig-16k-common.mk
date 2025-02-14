@@ -23,28 +23,59 @@ else ifeq ($(PRODUCT_16K_DEVELOPER_OPTION),true)
 # Configures the 16kb kernel and modules for OTA updates.
 TARGET_KERNEL_DIR_16K := $(TARGET_KERNEL_DIR)/16kb
 BOARD_KERNEL_PATH_16K := $(TARGET_KERNEL_DIR_16K)/Image.lz4
-
-BOARD_KERNEL_MODULES_16K += $(file < $(TARGET_KERNEL_DIR_16K)/vendor_kernel_boot.modules.load)
-BOARD_KERNEL_MODULES_16K += $(file < $(TARGET_KERNEL_DIR_16K)/system_dlkm.modules.load)
-BOARD_KERNEL_MODULES_16K += $(file < $(TARGET_KERNEL_DIR_16K)/vendor_dlkm.modules.load)
-BOARD_KERNEL_MODULES_16K := $(foreach module,$(BOARD_KERNEL_MODULES_16K),$(TARGET_KERNEL_DIR_16K)/$(notdir $(module)))
 BOARD_PREBUILT_DTBOIMAGE_16KB := $(TARGET_KERNEL_DIR_16K)/dtbo.img
-
-# The 16kb mode does not use these modules.
-BOARD_KERNEL_MODULES_16K := $(filter-out %/bcm_dbg.ko,$(BOARD_KERNEL_MODULES_16K))
-BOARD_KERNEL_MODULES_16K := $(filter-out %/zram.ko,$(BOARD_KERNEL_MODULES_16K))
-BOARD_KERNEL_MODULES_16K := $(filter-out %/aoc_unit_test_dev.ko,$(BOARD_KERNEL_MODULES_16K))
-BOARD_KERNEL_MODULES_16K := $(filter-out %/gs-panel-common-test.ko,$(BOARD_KERNEL_MODULES_16K))
-BOARD_KERNEL_MODULES_16K := $(filter-out %/mali_kutf.ko,$(BOARD_KERNEL_MODULES_16K))
-BOARD_KERNEL_MODULES_16K := $(filter-out %/mali_kutf_clk_rate_trace_test_portal.ko,$(BOARD_KERNEL_MODULES_16K))
-BOARD_KERNEL_MODULES_16K := $(filter-out %/panel-gs-tk4c-test.ko,$(BOARD_KERNEL_MODULES_16K))
-BOARD_KERNEL_MODULES_16K := $(filter-out %/pwm-exynos.ko,$(BOARD_KERNEL_MODULES_16K))
-BOARD_KERNEL_MODULES_16K := $(filter-out %/rt4539_bl.ko,$(BOARD_KERNEL_MODULES_16K))
-BOARD_KERNEL_MODULES_16K := $(filter-out %/sec_touch.ko,$(BOARD_KERNEL_MODULES_16K))
-BOARD_KERNEL_MODULES_16K := $(filter-out %/sscoredump_sample_test.ko,$(BOARD_KERNEL_MODULES_16K))
-BOARD_KERNEL_MODULES_16K := $(filter-out %/sscoredump_test.ko,$(BOARD_KERNEL_MODULES_16K))
-BOARD_KERNEL_MODULES_LOAD_16K := $(foreach module,$(BOARD_KERNEL_MODULES_16K),$(notdir $(module)))
-
 BOARD_16K_OTA_USE_INCREMENTAL := true
 BOARD_16K_OTA_MOVE_VENDOR := true
+
+# BOARD_KERNEL_MODULES_LOAD_16K contains the module names that
+# will be loaded in the First Boot Stage.
+#
+# For example:
+#     <module-name-1>.ko <module-name-2>.ko
+#
+# The modules will be extracted from these kernel files:
+#
+#     vendor_kernel_boot.modules.load
+#     system_dlkm.modules.load
+#     vendor_dlkm.modules.load
+#
+# and we will use the kernel blocklist files below to remove the
+# modules that shouldn't be loaded in First Stage Boot.
+#
+#     system_dlkm.modules.blocklist
+#     vendor_dlkm.modules.blocklist
+BOARD_KERNEL_MODULES_LOAD_16K := $(file < $(TARGET_KERNEL_DIR_16K)/vendor_kernel_boot.modules.load)
+BOARD_KERNEL_MODULES_LOAD_16K += $(file < $(TARGET_KERNEL_DIR_16K)/system_dlkm.modules.load)
+BOARD_KERNEL_MODULES_LOAD_16K += $(file < $(TARGET_KERNEL_DIR_16K)/vendor_dlkm.modules.load)
+BOARD_KERNEL_MODULES_LOAD_16K := $(foreach module,$(BOARD_KERNEL_MODULES_LOAD_16K),$(notdir $(module)))
+
+# Extract all the blocklist modules from (system_dlkm|vendor_dlkm).modules.blocklist
+# The blocklist file has this format:
+#
+#     blocklist module-name.ko
+#     blocklist alias_module_name
+BOARD_KERNEL_MODULES_BLOCKLIST_16K := $(filter-out blocklist,$(file < $(TARGET_KERNEL_DIR_16K)/system_dlkm.modules.blocklist))
+BOARD_KERNEL_MODULES_BLOCKLIST_16K += $(filter-out blocklist,$(file < $(TARGET_KERNEL_DIR_16K)/vendor_dlkm.modules.blocklist))
+
+# Remove the .ko suffix from the blocklist modules. The aliases for the modules don't have
+# the .ko suffix.
+BOARD_KERNEL_MODULES_BLOCKLIST_16K := $(BOARD_KERNEL_MODULES_BLOCKLIST_16K:%.ko=%)
+
+# The aliases for the modules might use underscore ( _ ), replace the underscore for dash ( - ) and
+# concatenate it. This will also apply for the module names.
+BOARD_KERNEL_MODULES_BLOCKLIST_16K += $(subst _,-,$(BOARD_KERNEL_MODULES_BLOCKLIST_16K))
+
+# Add the .ko suffix to all the blocklist modules.
+BOARD_KERNEL_MODULES_BLOCKLIST_16K := $(BOARD_KERNEL_MODULES_BLOCKLIST_16K:%=%.ko)
+
+# Remove all the blocklisted modules from BOARD_KERNEL_MODULES_LOAD_16K.
+BOARD_KERNEL_MODULES_LOAD_16K := $(filter-out $(BOARD_KERNEL_MODULES_BLOCKLIST_16K),$(BOARD_KERNEL_MODULES_LOAD_16K))
+
+# BOARD_KERNEL_MODULES_16K contains the full path of modules that
+# will be copied to the ramdisk and loaded in the First Boot Stage.
+#
+# For example:
+#     device/google/<device>-kernels/<kernel-version>/<kernel-release>/16kb/<module-name>.ko
+BOARD_KERNEL_MODULES_16K := $(foreach module,$(BOARD_KERNEL_MODULES_LOAD_16K),$(TARGET_KERNEL_DIR_16K)/$(notdir $(module)))
+
 endif
