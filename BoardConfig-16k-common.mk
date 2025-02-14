@@ -78,4 +78,9 @@ BOARD_KERNEL_MODULES_LOAD_16K := $(filter-out $(BOARD_KERNEL_MODULES_BLOCKLIST_1
 #     device/google/<device>-kernels/<kernel-version>/<kernel-release>/16kb/<module-name>.ko
 BOARD_KERNEL_MODULES_16K := $(foreach module,$(BOARD_KERNEL_MODULES_LOAD_16K),$(TARGET_KERNEL_DIR_16K)/$(notdir $(module)))
 
+# Extract the modules to load in the Second Boot Stage from init.insmod.<device>.cfg file.
+BOARD_VENDOR_KERNEL_MODULES_2ND_STAGE_16KB_MODE := $(file < $(TARGET_KERNEL_DIR_16K)/init.insmod.$(PRODUCT_DEVICE).cfg)
+BOARD_VENDOR_KERNEL_MODULES_2ND_STAGE_16KB_MODE := $(subst modprobe|,,$(BOARD_VENDOR_KERNEL_MODULES_2ND_STAGE_16KB_MODE))
+BOARD_VENDOR_KERNEL_MODULES_2ND_STAGE_16KB_MODE := $(filter %.ko,$(BOARD_VENDOR_KERNEL_MODULES_2ND_STAGE_16KB_MODE))
+
 endif
