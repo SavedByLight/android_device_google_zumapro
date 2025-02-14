@@ -71,6 +71,11 @@ BOARD_KERNEL_MODULES_BLOCKLIST_16K := $(BOARD_KERNEL_MODULES_BLOCKLIST_16K:%=%.k
 # Remove all the blocklisted modules from BOARD_KERNEL_MODULES_LOAD_16K.
 BOARD_KERNEL_MODULES_LOAD_16K := $(filter-out $(BOARD_KERNEL_MODULES_BLOCKLIST_16K),$(BOARD_KERNEL_MODULES_LOAD_16K))
 
+# Remove the bcm_dbg.ko module. This is a special module that is not loaded by default,
+# although it appears in the vendor_dlkm.modules.load but not in the vendor_dlkm.modules.blocklist.
+# See b/380780525
+BOARD_KERNEL_MODULES_LOAD_16K := $(filter-out bcm_dbg.ko,$(BOARD_KERNEL_MODULES_LOAD_16K))
+
 # BOARD_KERNEL_MODULES_16K contains the full path of modules that
 # will be copied to the ramdisk and loaded in the First Boot Stage.
 #
