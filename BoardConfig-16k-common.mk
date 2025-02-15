@@ -88,4 +88,13 @@ BOARD_VENDOR_KERNEL_MODULES_2ND_STAGE_16KB_MODE := $(file < $(TARGET_KERNEL_DIR_
 BOARD_VENDOR_KERNEL_MODULES_2ND_STAGE_16KB_MODE := $(subst modprobe|,,$(BOARD_VENDOR_KERNEL_MODULES_2ND_STAGE_16KB_MODE))
 BOARD_VENDOR_KERNEL_MODULES_2ND_STAGE_16KB_MODE := $(filter %.ko,$(BOARD_VENDOR_KERNEL_MODULES_2ND_STAGE_16KB_MODE))
 
+ifeq ($(SHIPPING_API_LEVEL),35)
+# The init.insmod.<device>.cfg file for the newest device contains the
+# module snd-soc-cs35l41-i2c.ko, which is not present in the kernel directory
+# device/google/<device>-kernels/<kernel-version>/<kernel-release>/16kb.
+# This module needs to be filtered out to avoid build errors.
+# b/396755542
+BOARD_VENDOR_KERNEL_MODULES_2ND_STAGE_16KB_MODE := $(filter-out snd-soc-cs35l41-i2c.ko,$(BOARD_VENDOR_KERNEL_MODULES_2ND_STAGE_16KB_MODE))
+endif
+
 endif
