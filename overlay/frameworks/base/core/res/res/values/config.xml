@@ -283,6 +283,9 @@
     <!-- Enable Zram writeback feature to allow unused pages in zram be written to flash. -->
     <bool name="config_zramWriteback">true</bool>
 
+    <!-- the number of the max cached processes in the system. -->
+    <integer name="config_customizedMaxCachedProcesses">1024</integer>
+
     <!-- Enable variable refresh rate when typing. -->
     <bool name="config_variableRefreshRateTypingSupported">false</bool>
 
@@ -489,10 +492,44 @@
     <!-- Telephony satellite gateway service package name to bind to by default. -->
     <string name="config_satellite_gateway_service_package">com.google.android.apps.stargate</string>
 
+    <!-- The class name to receive the intent for provisioning. -->
+    <string name="config_satellite_carrier_roaming_esos_provisioned_class">com.google.android.apps.stargate.registration.RegistrationReceiver_Receiver</string>
+
     <!-- List of country codes where oem-enabled satellite services are either allowed or disallowed
          by the device. Each country code is a lowercase 2 character ISO-3166-1 alpha-2. -->
     <string-array name="config_oem_enabled_satellite_country_codes">
-          <item>US</item>
+        <item>US</item>
+        <item>PR</item>
+        <item>CA</item>
+        <item>AT</item>
+        <item>BE</item>
+        <item>BG</item>
+        <item>HR</item>
+        <item>CY</item>
+        <item>CZ</item>
+        <item>DK</item>
+        <item>EE</item>
+        <item>FI</item>
+        <item>FR</item>
+        <item>DE</item>
+        <item>GR</item>
+        <item>HU</item>
+        <item>IE</item>
+        <item>IT</item>
+        <item>LV</item>
+        <item>LT</item>
+        <item>LU</item>
+        <item>NL</item>
+        <item>NO</item>
+        <item>PL</item>
+        <item>PT</item>
+        <item>RO</item>
+        <item>SK</item>
+        <item>SI</item>
+        <item>ES</item>
+        <item>SE</item>
+        <item>CH</item>
+        <item>GB</item>
     </string-array>
 
     <!-- The file storing S2-cell-based satellite access restriction of the countries defined by
@@ -531,10 +568,30 @@
     <!-- The intent action to handle oem-enabled satellite demo mode SOS messaging. -->
     <string name="config_satellite_demo_mode_sos_intent_action">com.google.android.apps.stargate.ACTION_ESOS_DEMO</string>
 
-    <!-- User activity timeout: Maximum screen dim duration in milliseconds. -->
-    <integer name="config_maximumScreenDimDuration">20000</integer>
+    <!-- The receiver class of the intent action to start satellite non-emergency mode -->
+    <string name="config_satellite_carrier_roaming_non_emergency_session_class">com.google.android.apps.stargate.sessionmanager.SessionManagerReceiver_Receiver</string>
 
-    <!-- User activity timeout: Maximum screen dim duration as a percentage of screen off timeout.
-    -->
-    <fraction name="config_maximumScreenDimRatio">33%</fraction>
+    <!-- Whether to show the system notification to users whenever there is a change
+         in the satellite availability state at the current location. -->
+    <bool name="config_satellite_should_notify_availability">false</bool>
+
+    <!-- The absolute path to the satellite config file. -->
+    <string name="satellite_access_config_file">/vendor/etc/telephony/satellite_access_config.json</string>
+
+    <!-- Whether to allow check message datagrams to be sent even when the satellite modem is in
+         not connected state. -->
+    <bool name="config_satellite_allow_check_message_in_not_connected">true</bool>
+
+    <!-- Whether to allow TN scanning during satellite session. -->
+    <bool name="config_satellite_allow_tn_scanning_during_satellite_session">false</bool>
+
+     <!-- A string defines the NIDD (Non-IP Data Delivery) APN to be used for satellite attachment. For more on NIDD,
+         see 3GPP TS 29.542. This config is used for an NTN-only subscription, which requires activation before being used.
+         -->
+    <string name="config_satellite_nidd_apn_name">pixel.ntn</string>
+
+    <!-- List of integer tag Ids representing VZW satellite coverage. -->
+    <integer-array name="config_verizon_satellite_enabled_tagids">
+        <item>1001</item>
+    </integer-array>
 </resources>
